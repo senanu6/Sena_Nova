@@ -1,0 +1,6 @@
+{
+  "name": "StreamNova",
+  "description": "Production-grade IPTV player for Android mobile, tablet, Android TV, Google TV, and Fire TV with M3U, Xtream Codes, XMLTV EPG, multi-screen playback, and downloadable 14-module Kotlin/Compose source.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
