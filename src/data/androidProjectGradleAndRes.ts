@@ -41,6 +41,40 @@ ${extras}}
 
 export const ANDROID_FILES_GRADLE_AND_RES: ProjectFile[] = [
   {
+    path: '.github/workflows/build-apk.yml',
+    module: 'root',
+    language: 'properties',
+    phase: 'Phase 7',
+    description: 'GitHub Actions workflow to build a downloadable SenaNova debug APK automatically',
+    content: `name: Build SenaNova APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+      - run: gradle :app:assembleDebug --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SenaNova-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error`,
+  },
+  {
     path: 'gradle/wrapper/gradle-wrapper.properties',
     module: 'root',
     language: 'properties',
